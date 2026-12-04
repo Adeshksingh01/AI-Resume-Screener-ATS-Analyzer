@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)](https://streamlit.io/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Linear%20SVM-F7931E?logo=scikit-learn)](https://scikit-learn.org/)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)]([https://[YOUR-STREAMLIT-APP-URL]](https://ai-resume-screener-ats-analyzer.streamlit.app/))
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://ai-resume-screener-ats-analyzer.streamlit.app/)
 
 An end-to-end NLP and Machine Learning web application that automates resume screening and simulates a real-world **Applicant Tracking System (ATS)**. Built with **Scikit-Learn** and deployed on **Streamlit Community Cloud**, it predicts best-fit job categories across 25 roles and evaluates resumes against target Job Descriptions (JDs) with actionable skill gap analysis.
 
