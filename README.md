@@ -59,5 +59,4 @@ AI-Resume-Screener-ATS-Analyzer/
 ├── tfidf_vectorizer.pkl                   # Fitted TF-IDF vectorizer
 ├── label_encoder.pkl                      # Target job category encoder
 ├── requirements.txt                       # Python dependencies
-├── .gitignore                             # Ignored files (venv, cache)
 └── README.md                              # Project documentation
