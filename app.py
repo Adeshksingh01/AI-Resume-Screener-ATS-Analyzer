@@ -140,7 +140,7 @@ if app_mode == "1. Job Role Predictor":
             top3_scores = scores[top3_idx]
 
             # Convert raw SVM margins to relative softmax percentages for visualization
-            exp_scores = np.exp(top3_scores - np.max(top3_scores))
+            exp_scores = np.exp((top3_scores - np.max(top3_scores)) * 2.5)
             rel_probs = (exp_scores / exp_scores.sum()) * 100
 
             st.markdown("---")
