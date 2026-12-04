@@ -7,7 +7,7 @@
 
 An end-to-end NLP and Machine Learning web application that automates resume screening and simulates a real-world **Applicant Tracking System (ATS)**. Built with **Scikit-Learn** and deployed on **Streamlit Community Cloud**, it predicts best-fit job categories across 25 roles and evaluates resumes against target Job Descriptions (JDs) with actionable skill gap analysis.
 
-🔗 **Live App:** [Launch AI Resume Screener & ATS Analyzer](https://[YOUR-STREAMLIT-APP-URL])
+🔗 **Live App:** [Launch AI Resume Screener & ATS Analyzer](https://ai-resume-screener-ats-analyzer.streamlit.app/)
 
 ---
 
