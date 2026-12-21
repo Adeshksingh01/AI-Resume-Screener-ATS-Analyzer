@@ -54,6 +54,7 @@ The classification pipeline uses a **TF-IDF Vectorizer** paired with a hyperpara
 
 ```text
 AI-Resume-Screener-ATS-Analyzer/
+├── Ai_Resume_Screener_ATS_Analyzer_Model.ipynb # ML model for live prediction
 ├── app.py                                 # Multi-mode Streamlit web application
 ├── tuned_linear_svm_resume_classifier.pkl # Trained & tuned Linear SVM model
 ├── tfidf_vectorizer.pkl                   # Fitted TF-IDF vectorizer
