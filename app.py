@@ -118,6 +118,43 @@ st.markdown("""
         border-radius: 12px !important;
     }
 
+    /* Fix "Browse files" Button inside File Uploader */
+    [data-testid="stFileUploaderDropzone"] button {
+        background-color: #0D9488 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px !important;
+        font-weight: 600 !important;
+        padding: 0.45rem 1.1rem !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button * {
+        color: #FFFFFF !important;
+    }
+    [data-testid="stFileUploaderDropzone"] button:hover {
+        background-color: #0F766E !important;
+    }
+
+    /* Fix Uploader Instructions, Uploaded File Chip & Expander */
+    [data-testid="stFileUploaderDropzone"] small,
+    [data-testid="stFileUploaderDropzoneInstructions"] span {
+        color: #475569 !important;
+    }
+    [data-testid="stFileUploaderFile"] * {
+        color: #0F172A !important;
+    }
+    [data-testid="stExpander"] {
+        background-color: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 12px !important;
+    }
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] summary * {
+        color: #0F172A !important;
+    }
+    textarea::placeholder {
+        color: #94A3B8 !important;
+    }
+
     /* Prediction Highlight Card */
     .result-card {
         background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
