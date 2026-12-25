@@ -15,134 +15,235 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- Custom CSS for Modern UI ---
+# --- Custom CSS: Modern Light SaaS Theme (Emerald & Slate) ---
 st.markdown("""
 <style>
-    /* Main Hero Banner */
-    .hero-banner {
-        background: linear-gradient(135deg, #1E3A8A 0%, #4F46E5 50%, #7C3AED 100%);
-        padding: 2rem 2.2rem;
-        border-radius: 16px;
-        color: white;
-        margin-bottom: 1.5rem;
-        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    /* Global Font & Light Background */
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
     }
-    .hero-banner h1 {
-        margin: 0;
-        font-size: 2.1rem;
+
+    [data-testid="stAppViewContainer"] {
+        background: radial-gradient(circle at 10% 10%, #ECFDF5 0%, #F8FAFC 45%, #F1F5F9 100%) !important;
+        color: #0F172A !important;
+    }
+
+    [data-testid="stHeader"] {
+        background: transparent !important;
+    }
+
+    /* Sidebar Styling */
+    [data-testid="stSidebar"] {
+        background: #FFFFFF !important;
+        border-right: 1px solid #E2E8F0 !important;
+    }
+    [data-testid="stSidebar"] * {
+        color: #1E293B !important;
+    }
+
+    /* Force readable dark text on main container */
+    [data-testid="stAppViewContainer"] h1,
+    [data-testid="stAppViewContainer"] h2,
+    [data-testid="stAppViewContainer"] h3,
+    [data-testid="stAppViewContainer"] h4,
+    [data-testid="stAppViewContainer"] p,
+    [data-testid="stAppViewContainer"] label,
+    [data-testid="stAppViewContainer"] span {
+        color: #0F172A;
+    }
+
+    /* Clean White Hero Card */
+    .hero-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-top: 5px solid #0D9488;
+        padding: 2rem 2.4rem;
+        border-radius: 18px;
+        margin-bottom: 1.8rem;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    .hero-pill {
+        display: inline-block;
+        background: #CCFBF1;
+        color: #0F766E !important;
+        font-size: 0.78rem;
         font-weight: 700;
-        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 0.7rem;
     }
-    .hero-banner p {
+    .hero-title {
+        margin: 0;
+        font-size: 2.15rem;
+        font-weight: 800;
+        color: #0F172A !important;
+        letter-spacing: -0.5px;
+    }
+    .hero-subtitle {
         margin: 0.5rem 0 0 0;
-        font-size: 1.02rem;
-        opacity: 0.92;
-        color: #E0E7FF;
+        font-size: 1rem;
+        color: #475569 !important;
+        line-height: 1.5;
+    }
+
+    /* Primary Button Upgrade */
+    div.stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, #0D9488 0%, #059669 100%) !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.7rem 1.5rem !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28) !important;
+        transition: all 0.2s ease !important;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(13, 148, 136, 0.38) !important;
+    }
+    div.stButton > button[kind="primary"] p {
+        color: #FFFFFF !important;
+    }
+
+    /* Text Area & File Uploader */
+    textarea, [data-testid="stFileUploaderDropzone"] {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1.5px solid #CBD5E1 !important;
+        border-radius: 12px !important;
     }
 
     /* Prediction Highlight Card */
     .result-card {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.05));
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        border-left: 6px solid #10B981;
-        padding: 1.4rem 1.8rem;
-        border-radius: 12px;
-        margin: 1rem 0 1.5rem 0;
+        background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%);
+        border: 1px solid #A7F3D0;
+        border-left: 6px solid #059669;
+        padding: 1.6rem 2rem;
+        border-radius: 16px;
+        margin: 1rem 0 1.6rem 0;
+        box-shadow: 0 8px 24px rgba(5, 150, 105, 0.08);
     }
     .result-label {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-        color: #10B981;
-        font-weight: 600;
+        color: #059669 !important;
+        font-weight: 700;
         margin-bottom: 0.3rem;
     }
     .result-value {
-        font-size: 1.9rem;
+        font-size: 2rem;
         font-weight: 800;
+        color: #0F172A !important;
         margin: 0;
     }
 
     /* KPI Metric Cards */
     .kpi-card {
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(128, 128, 128, 0.22);
-        border-radius: 14px;
-        padding: 1.2rem;
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 1.4rem;
         text-align: center;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
     .kpi-title {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         text-transform: uppercase;
         letter-spacing: 0.8px;
-        opacity: 0.75;
+        color: #64748B !important;
+        font-weight: 700;
         margin-bottom: 0.4rem;
     }
     .kpi-value {
-        font-size: 2rem;
+        font-size: 2.2rem;
         font-weight: 800;
         margin: 0;
     }
 
-    /* Skill Badges */
-    .badge-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 0.6rem;
+    /* Confidence Progress Bars */
+    .conf-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 1.5rem 1.8rem;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
-    .skill-pill-match {
-        background-color: rgba(16, 185, 129, 0.15);
-        color: #10B981;
-        border: 1px solid rgba(16, 185, 129, 0.4);
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 600;
-    }
-    .skill-pill-miss {
-        background-color: rgba(239, 68, 68, 0.15);
-        color: #EF4444;
-        border: 1px solid rgba(239, 68, 68, 0.4);
-        padding: 5px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        font-weight: 600;
-    }
-
-    /* Confidence Bar */
     .conf-row {
-        margin-bottom: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .conf-row:last-child {
+        margin-bottom: 0;
     }
     .conf-header {
         display: flex;
         justify-content: space-between;
-        font-weight: 600;
-        margin-bottom: 0.3rem;
+        font-weight: 700;
+        margin-bottom: 0.35rem;
         font-size: 0.95rem;
+        color: #1E293B !important;
     }
     .conf-track {
         width: 100%;
         height: 12px;
-        background: rgba(128, 128, 128, 0.2);
-        border-radius: 8px;
+        background: #E2E8F0;
+        border-radius: 10px;
         overflow: hidden;
     }
     .conf-fill {
         height: 100%;
-        border-radius: 8px;
-        background: linear-gradient(90deg, #4F46E5, #7C3AED);
+        border-radius: 10px;
+        background: linear-gradient(90deg, #0D9488, #10B981);
     }
 
-    /* Sidebar Stat Box */
+    /* Skill Pills */
+    .skill-box {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 16px;
+        padding: 1.4rem;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .badge-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 0.8rem;
+    }
+    .skill-pill-match {
+        background-color: #DCFCE7;
+        color: #166534 !important;
+        border: 1px solid #86EFAC;
+        padding: 5px 13px;
+        border-radius: 20px;
+        font-size: 0.83rem;
+        font-weight: 700;
+    }
+    .skill-pill-miss {
+        background-color: #FEE2E2;
+        color: #991B1B !important;
+        border: 1px solid #FCA5A5;
+        padding: 5px 13px;
+        border-radius: 20px;
+        font-size: 0.83rem;
+        font-weight: 700;
+    }
+
+    /* Sidebar Stat Pill */
     .sidebar-stat {
-        background: rgba(79, 70, 229, 0.1);
-        border: 1px solid rgba(79, 70, 229, 0.25);
+        background: #F8FAFC;
+        border: 1px solid #E2E8F0;
+        border-left: 4px solid #0D9488;
         border-radius: 10px;
-        padding: 0.8rem 1rem;
+        padding: 0.75rem 1rem;
         margin-bottom: 0.6rem;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
+        color: #1E293B !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -157,7 +258,7 @@ def load_artifacts():
 
 model, tfidf, le = load_artifacts()
 
-# --- Master Skill Bank (for JD Skill Extraction & Suggestions) ---
+# --- Master Skill Bank ---
 MASTER_SKILLS = [
     "python", "java", "c++", "c#", "javascript", "typescript", "sql", "mysql", "postgresql",
     "mongodb", "nosql", "html", "css", "react", "angular", "vue", "node.js", "django", "flask",
@@ -217,7 +318,7 @@ def get_resume_input(key_prefix):
         )
         if uploaded_file is not None:
             resume_text = extract_text_from_file(uploaded_file)
-            st.success(f"✅ File loaded successfully: **{uploaded_file.name}**")
+            st.success(f"✅ File loaded: **{uploaded_file.name}**")
     with tab2:
         pasted_text = st.text_area(
             "Paste your resume text below", height=230, key=f"{key_prefix}_text",
@@ -230,41 +331,42 @@ def get_resume_input(key_prefix):
 # --- Sidebar Navigation ---
 with st.sidebar:
     st.markdown("## 📄 AI Resume Screener")
-    st.caption("NLP-Powered Screening & ATS Engine")
+    st.caption("Smart NLP Screening & ATS Engine")
     st.markdown("---")
 
     app_mode = st.radio(
-        "🧭 Select Mode",
+        "🧭 Choose Mode",
         ["🎯 Job Role Predictor", "📊 ATS Score & JD Matcher"]
     )
 
     st.markdown("---")
-    st.markdown("### 🧠 Model Insights")
+    st.markdown("### 🧠 Model Specs")
     st.markdown("""
     <div class="sidebar-stat"><b>Algorithm:</b> Tuned Linear SVM</div>
     <div class="sidebar-stat"><b>Test Accuracy:</b> 91.18%</div>
     <div class="sidebar-stat"><b>Weighted F1:</b> 88.94%</div>
-    <div class="sidebar-stat"><b>Categories:</b> 25 Job Roles</div>
+    <div class="sidebar-stat"><b>Job Roles:</b> 25 Categories</div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
-    st.caption("Built by **Adesh Kumar Singh**")
+    st.caption("Developed by **Adesh Kumar Singh**")
 
 # ==========================================
 # MODE 1: JOB ROLE PREDICTOR
 # ==========================================
 if app_mode == "🎯 Job Role Predictor":
     st.markdown("""
-    <div class="hero-banner">
-        <h1>🎯 AI Job Role Predictor</h1>
-        <p>Upload or paste any resume to instantly classify the best-fit job category across 25 industry roles using a Tuned Linear SVM.</p>
+    <div class="hero-card">
+        <span class="hero-pill">NLP Classification Engine</span>
+        <h1 class="hero-title">🎯 AI Job Role Predictor</h1>
+        <p class="hero-subtitle">Upload or paste any resume to classify the best-fit job category across 25 industry roles using a Tuned Linear SVM model.</p>
     </div>
     """, unsafe_allow_html=True)
 
     resume_text = get_resume_input("mode1")
 
     st.markdown("")
-    if st.button("🚀 Predict Job Role", type="primary", use_container_width=True):
+    if st.button("🚀 Predict Best-Fit Job Role", type="primary", use_container_width=True):
         if not resume_text.strip():
             st.warning("⚠️ Please upload a resume file or paste resume text first.")
         else:
@@ -272,33 +374,29 @@ if app_mode == "🎯 Job Role Predictor":
                 cleaned = clean_resume(resume_text)
                 vec = tfidf.transform([cleaned])
 
-                # Top-1 Prediction
                 pred_id = model.predict(vec)[0]
                 predicted_role = le.inverse_transform([pred_id])[0]
 
-                # Top-3 Roles using SVM decision_function scores
                 scores = model.decision_function(vec)[0]
                 top3_idx = np.argsort(scores)[::-1][:3]
                 top3_roles = [le.inverse_transform([i])[0] for i in top3_idx]
                 top3_scores = scores[top3_idx]
 
-                # Convert raw SVM margins to relative softmax percentages
                 exp_scores = np.exp((top3_scores - np.max(top3_scores)) * 2.5)
                 rel_probs = (exp_scores / exp_scores.sum()) * 100
 
-            # Result Highlight Card
             st.markdown(f"""
             <div class="result-card">
-                <div class="result-label">Best-Fit Predicted Job Category</div>
+                <div class="result-label">Best-Fit Predicted Category</div>
                 <div class="result-value">🏆 {predicted_role}</div>
             </div>
             """, unsafe_allow_html=True)
 
-            # Top-3 Confidence Bars
             st.subheader("📈 Top-3 Closest Role Matches")
+            bars_html = ""
             for role, prob in zip(top3_roles, rel_probs):
                 prob_rounded = round(float(prob), 2)
-                st.markdown(f"""
+                bars_html += f"""
                 <div class="conf-row">
                     <div class="conf-header">
                         <span>{role}</span>
@@ -308,7 +406,8 @@ if app_mode == "🎯 Job Role Predictor":
                         <div class="conf-fill" style="width: {prob_rounded}%;"></div>
                     </div>
                 </div>
-                """, unsafe_allow_html=True)
+                """
+            st.markdown(f'<div class="conf-card">{bars_html}</div>', unsafe_allow_html=True)
 
             st.markdown("")
             with st.expander("🔍 View Extracted & Cleaned Resume Text"):
@@ -319,9 +418,10 @@ if app_mode == "🎯 Job Role Predictor":
 # ==========================================
 elif app_mode == "📊 ATS Score & JD Matcher":
     st.markdown("""
-    <div class="hero-banner">
-        <h1>📊 ATS Score & Job Description Matcher</h1>
-        <p>Evaluate your resume against a target Job Description using a 70% Skill Match + 30% TF-IDF Cosine Similarity engine.</p>
+    <div class="hero-card">
+        <span class="hero-pill">70% Skill Match + 30% Cosine Similarity</span>
+        <h1 class="hero-title">📊 ATS Score & JD Matcher</h1>
+        <p class="hero-subtitle">Compare your resume directly against a target Job Description to calculate your ATS Match Score and uncover missing skills.</p>
     </div>
     """, unsafe_allow_html=True)
 
@@ -338,7 +438,7 @@ elif app_mode == "📊 ATS Score & JD Matcher":
         )
 
     st.markdown("")
-    if st.button("⚡ Analyze ATS Match Score", type="primary", use_container_width=True):
+    if st.button("⚡ Calculate ATS Match Score", type="primary", use_container_width=True):
         if not resume_text.strip() or not jd_text.strip():
             st.warning("⚠️ Please provide both your Resume and the Job Description.")
         else:
@@ -346,12 +446,10 @@ elif app_mode == "📊 ATS Score & JD Matcher":
                 clean_res = clean_resume(resume_text)
                 clean_jd = clean_resume(jd_text)
 
-                # 1. Text Similarity Score (TF-IDF Cosine Similarity)
                 ats_vec = TfidfVectorizer(stop_words="english")
                 tfidf_matrix = ats_vec.fit_transform([clean_res, clean_jd])
                 text_sim = cosine_similarity(tfidf_matrix[0:1], tfidf_matrix[1:2])[0][0] * 100
 
-                # 2. Skill Match Analysis
                 jd_skills = extract_skills(jd_text)
                 resume_skills = extract_skills(resume_text)
 
@@ -368,21 +466,19 @@ elif app_mode == "📊 ATS Score & JD Matcher":
             st.markdown("---")
             st.subheader("📋 ATS Analysis Report")
 
-            # Score Color Logic
             if final_ats_score >= 75:
-                score_color = "#10B981"
+                score_color = "#059669"
                 verdict_type = "success"
                 verdict_msg = "🔥 Strong Match! Your resume aligns very well with this Job Description."
             elif final_ats_score >= 50:
-                score_color = "#F59E0B"
+                score_color = "#D97706"
                 verdict_type = "info"
                 verdict_msg = "⚡ Moderate Match. Adding the missing skills below will significantly boost your score."
             else:
-                score_color = "#EF4444"
+                score_color = "#DC2626"
                 verdict_type = "error"
                 verdict_msg = "⚠️ Low Match. Tailor your resume with key technical skills from the JD."
 
-            # 3 KPI Cards
             m1, m2, m3 = st.columns(3)
             with m1:
                 st.markdown(f"""
@@ -395,14 +491,14 @@ elif app_mode == "📊 ATS Score & JD Matcher":
                 st.markdown(f"""
                 <div class="kpi-card">
                     <div class="kpi-title">Skill Match (70% Wt)</div>
-                    <div class="kpi-value" style="color: #4F46E5;">{round(skill_score, 1)}%</div>
+                    <div class="kpi-value" style="color: #0D9488;">{round(skill_score, 1)}%</div>
                 </div>
                 """, unsafe_allow_html=True)
             with m3:
                 st.markdown(f"""
                 <div class="kpi-card">
                     <div class="kpi-title">Context Similarity (30% Wt)</div>
-                    <div class="kpi-value" style="color: #7C3AED;">{round(text_sim, 1)}%</div>
+                    <div class="kpi-value" style="color: #0284C7;">{round(text_sim, 1)}%</div>
                 </div>
                 """, unsafe_allow_html=True)
 
@@ -417,20 +513,37 @@ elif app_mode == "📊 ATS Score & JD Matcher":
                 st.error(verdict_msg)
 
             st.markdown("")
-            # Matched vs Missing Skills with Colored Badges
             sk_col1, sk_col2 = st.columns(2, gap="large")
             with sk_col1:
-                st.markdown(f"#### ✅ Matched Skills ({len(matched_skills)})")
                 if matched_skills:
                     badges_html = "".join([f'<span class="skill-pill-match">{s.upper()}</span>' for s in matched_skills])
-                    st.markdown(f'<div class="badge-container">{badges_html}</div>', unsafe_allow_html=True)
+                    st.markdown(f"""
+                    <div class="skill-box">
+                        <h4 style="margin-top:0;">✅ Matched Skills ({len(matched_skills)})</h4>
+                        <div class="badge-container">{badges_html}</div>
+                    </div>
+                    """, unsafe_allow_html=True)
                 else:
-                    st.write("No direct technical skill overlap detected.")
+                    st.markdown("""
+                    <div class="skill-box">
+                        <h4 style="margin-top:0;">✅ Matched Skills (0)</h4>
+                        <p>No direct technical skill overlap detected.</p>
+                    </div>
+                    """, unsafe_allow_html=True)
 
             with sk_col2:
-                st.markdown(f"#### ❌ Missing Skills ({len(missing_skills)})")
                 if missing_skills:
                     badges_html = "".join([f'<span class="skill-pill-miss">{s.upper()}</span>' for s in missing_skills])
-                    st.markdown(f'<div class="badge-container">{badges_html}</div>', unsafe_allow_html=True)
+                    st.markdown(f"""
+                    <div class="skill-box">
+                        <h4 style="margin-top:0;">❌ Missing Skills ({len(missing_skills)})</h4>
+                        <div class="badge-container">{badges_html}</div>
+                    </div>
+                    """, unsafe_allow_html=True)
                 else:
-                    st.success("🎉 Great! No major JD skills are missing from your resume.")
+                    st.markdown("""
+                    <div class="skill-box">
+                        <h4 style="margin-top:0;">🎉 Missing Skills (0)</h4>
+                        <p style="color:#059669; font-weight:600;">Great! No major JD skills are missing from your resume.</p>
+                    </div>
+                    """, unsafe_allow_html=True)
